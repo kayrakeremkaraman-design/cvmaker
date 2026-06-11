@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV Oluşturucu | Profesyonel CV Hazırlayın</title>
+  <meta name="description" content="Dakikalar içinde profesyonel CV hazırlayın. 4 farklı şablon, Türkçe ve İngilizce dil desteği, PDF indirme özelliği.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============================
+     LANDING SCREEN
+     ============================ -->
+<div id="landing">
+  <div class="landing-inner">
+    <div class="landing-logo">📄</div>
+    <h1 class="landing-title" data-i18n="appTitle">CV Oluşturucu</h1>
+    <p class="landing-subtitle" data-i18n="appSubtitle">Profesyonel CV'nizi dakikalar içinde hazırlayın</p>
+
+    <!-- Language Selection -->
+    <p class="template-label" data-i18n="chooseLanguage">Dil Seçin</p>
+    <div class="lang-toggle">
+      <button class="lang-btn active" data-lang="tr">🇹🇷 Türkçe</button>
+      <button class="lang-btn" data-lang="en">🇬🇧 English</button>
+    </div>
+
+    <button class="start-btn" id="start-btn" data-i18n="startBuilding">CV Oluşturmaya Başla →</button>
+  </div>
+</div>
+
+<!-- ============================
+     MAIN APP
+     ============================ -->
+<div id="app" style="display:none;">
+
+  <!-- ── Form Panel ── -->
+  <div class="form-panel">
+
+    <!-- Header -->
+    <div class="form-header">
+      <div class="form-logo">📄</div>
+      <div class="form-header-text">
+        <h1 data-i18n="appTitle">CV Oluşturucu</h1>
+        <p data-i18n="appSubtitle">Profesyonel CV'nizi hazırlayın</p>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="save-btn" data-i18n-title="saveData" title="Kaydet">💾</button>
+        <button class="icon-btn" id="clear-btn" data-i18n-title="clearAll" title="Temizle">🗑</button>
+      </div>
+    </div>
+
+    <!-- Tab Navigation -->
+    <nav class="tab-nav" role="tablist">
+      <button class="tab-btn active" data-tab="personal" role="tab" data-i18n="tabPersonal">Kişisel</button>
+      <button class="tab-btn" data-tab="profile" role="tab" data-i18n="tabProfile">Profil</button>
+      <button class="tab-btn" data-tab="education" role="tab" data-i18n="tabEducation">Eğitim</button>
+      <button class="tab-btn" data-tab="experience" role="tab" data-i18n="tabExperience">Deneyim</button>
+      <button class="tab-btn" data-tab="skills" role="tab" data-i18n="tabSkills">Beceriler</button>
+      <button class="tab-btn" data-tab="certificates" role="tab" data-i18n="tabCertificates">Sertifikalar</button>
+      <button class="tab-btn" data-tab="projects" role="tab" data-i18n="tabProjects">Projeler</button>
+      <button class="tab-btn" data-tab="languages" role="tab" data-i18n="tabLanguages">Diller</button>
+      <button class="tab-btn" data-tab="volunteer" role="tab" data-i18n="tabVolunteer">Gönüllülük</button>
+      <button class="tab-btn" data-tab="hobbies" role="tab" data-i18n="tabHobbies">Hobiler</button>
+    </nav>
+
+    <!-- Form Content -->
+    <div class="form-content">
+
+      <!-- ── PERSONAL ── -->
+      <section class="form-section active" id="section-personal">
+        <div class="section-title"><span class="section-title-emoji">👤</span> <span data-i18n="tabPersonal">Kişisel Bilgiler</span></div>
+
+        <!-- Photo Upload -->
+        <div class="photo-upload-area">
+          <div class="photo-preview" id="photo-preview">
+            <span id="photo-placeholder" style="font-size:2rem;">👤</span>
+            <img id="photo-img" src="" alt="photo" style="display:none;">
+          </div>
+          <div class="photo-actions">
+            <button class="photo-upload-btn" id="photo-upload-btn" data-i18n="uploadPhoto">📷 Fotoğraf Yükle</button>
+            <button class="photo-remove-btn" id="photo-remove-btn" data-i18n="removePhoto">Kaldır</button>
+          </div>
+          <input type="file" id="photo-input" accept="image/*" style="display:none;">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="first-name" data-i18n="firstName">Ad</label>
+            <input type="text" id="first-name" placeholder="Ahmet" autocomplete="given-name">
+          </div>
+          <div class="form-group">
+            <label for="last-name" data-i18n="lastName">Soyad</label>
+            <input type="text" id="last-name" placeholder="Yılmaz" autocomplete="family-name">
+          </div>
+        </div>
+
+        <div class="form-row single">
+          <div class="form-group">
+            <label for="job-title" data-i18n="jobTitle">Unvan / Pozisyon</label>
+            <input type="text" id="job-title" placeholder="Full Stack Developer" autocomplete="organization-title">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email" data-i18n="email">E-posta</label>
+            <input type="email" id="email" placeholder="ahmet@email.com" autocomplete="email">
+          </div>
+          <div class="form-group">
+            <label for="phone" data-i18n="phone">Telefon</label>
+            <input type="tel" id="phone" placeholder="+90 555 123 45 67" autocomplete="tel">
+          </div>
+        </div>
+
+        <div class="form-row single">
+          <div class="form-group">
+            <label for="address" data-i18n="address">Adres / Şehir</label>
+            <input type="text" id="address" placeholder="İstanbul, Türkiye" autocomplete="address-level2">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="linkedin" data-i18n="linkedin">LinkedIn URL</label>
+            <input type="url" id="linkedin" placeholder="https://linkedin.com/in/...">
+          </div>
+          <div class="form-group">
+            <label for="github" data-i18n="github">GitHub URL</label>
+            <input type="url" id="github" placeholder="https://github.com/...">
+          </div>
+        </div>
+
+        <div class="form-row single">
+          <div class="form-group">
+            <label for="website" data-i18n="website">Web Sitesi</label>
+            <input type="url" id="website" placeholder="https://ahmetyilmaz.dev">
+          </div>
+        </div>
+      </section>
+
+      <!-- ── PROFILE ── -->
+      <section class="form-section" id="section-profile">
+        <div class="section-title"><span class="section-title-emoji">📝</span> <span data-i18n="profileSummary">Profil / Özet</span></div>
+        <div class="form-row single">
+          <div class="form-group">
+            <label for="profile-summary" data-i18n="profileSummary">Profil Özeti</label>
+            <textarea id="profile-summary" rows="7" data-i18n-placeholder="profilePlaceholder" placeholder="Kendinizi kısaca tanıtın..."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── EDUCATION ── -->
+      <section class="form-section" id="section-education">
+        <div class="section-title"><span class="section-title-emoji">🎓</span> <span data-i18n="educationTitle">Eğitim Geçmişi</span></div>
+        <div class="entries-container" id="education-entries">
+          <!-- Dynamically populated by JS -->
+        </div>
+        <button class="add-entry-btn" id="add-education" data-i18n="addMore">+ Ekle</button>
+      </section>
+
+      <!-- ── EXPERIENCE ── -->
+      <section class="form-section" id="section-experience">
+        <div class="section-title"><span class="section-title-emoji">💼</span> <span data-i18n="experienceTitle">İş Deneyimi</span></div>
+        <div class="entries-container" id="experience-entries">
+          <!-- Dynamically populated by JS -->
+        </div>
+        <button class="add-entry-btn" id="add-experience" data-i18n="addMore">+ Ekle</button>
+      </section>
+
+      <!-- ── SKILLS ── -->
+      <section class="form-section" id="section-skills">
+        <div class="section-title"><span class="section-title-emoji">🛠️</span> <span data-i18n="skillsTitle">Beceriler</span></div>
+        <div class="skills-divider" data-i18n="technicalSkills">Teknik Beceriler</div>
+        <div id="tech-skills-list"></div>
+        <button class="add-entry-btn" id="add-tech-skill" data-i18n="addSkill">+ Beceri Ekle</button>
+        <div class="skills-divider" style="margin-top:1.5rem;" data-i18n="softSkills">Kişisel Beceriler</div>
+        <div id="soft-skills-list"></div>
+        <button class="add-entry-btn" id="add-soft-skill" data-i18n="addSkill">+ Beceri Ekle</button>
+      </section>
+
+      <!-- ── CERTIFICATES ── -->
+      <section class="form-section" id="section-certificates">
+        <div class="section-title"><span class="section-title-emoji">📜</span> <span data-i18n="certTitle">Sertifikalar</span></div>
+        <div class="entries-container" id="cert-entries">
+          <!-- Dynamically populated by JS -->
+        </div>
+        <button class="add-entry-btn" id="add-cert" data-i18n="addMore">+ Ekle</button>
+      </section>
+
+      <!-- ── PROJECTS ── -->
+      <section class="form-section" id="section-projects">
+        <div class="section-title"><span class="section-title-emoji">🚀</span> <span data-i18n="projectsTitle">Projeler</span></div>
+        <div class="entries-container" id="project-entries">
+          <!-- Dynamically populated by JS -->
+        </div>
+        <button class="add-entry-btn" id="add-project" data-i18n="addMore">+ Ekle</button>
+      </section>
+
+      <!-- ── LANGUAGES ── -->
+      <section class="form-section" id="section-languages">
+        <div class="section-title"><span class="section-title-emoji">🌍</span> <span data-i18n="languagesTitle">Dil Becerileri</span></div>
+        <div id="lang-list"></div>
+        <button class="add-entry-btn" id="add-lang" data-i18n="addMore">+ Dil Ekle</button>
+      </section>
+
+      <!-- ── VOLUNTEER ── -->
+      <section class="form-section" id="section-volunteer">
+        <div class="section-title"><span class="section-title-emoji">❤️</span> <span data-i18n="volunteerTitle">Gönüllü Çalışmalar</span></div>
+        <div class="entries-container" id="volunteer-entries">
+          <!-- Dynamically populated by JS -->
+        </div>
+        <button class="add-entry-btn" id="add-volunteer" data-i18n="addMore">+ Ekle</button>
+      </section>
+
+      <!-- ── HOBBIES ── -->
+      <section class="form-section" id="section-hobbies">
+        <div class="section-title"><span class="section-title-emoji">🎯</span> <span data-i18n="hobbiesTitle">Hobiler & İlgi Alanları</span></div>
+        <div class="form-row single">
+          <div class="form-group">
+            <label for="hobbies" data-i18n="hobbiesTitle">Hobiler</label>
+            <textarea id="hobbies" rows="4" data-i18n-placeholder="hobbiesPlaceholder" placeholder="Fotoğrafçılık, Yüzme, Satranç..."></textarea>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /form-content -->
+
+    <!-- Form Footer -->
+    <div class="form-footer">
+      <button class="btn-primary" id="download-btn-form">⬇ <span data-i18n="downloadPDF">PDF İndir</span></button>
+    </div>
+
+  </div><!-- /form-panel -->
+
+  <!-- ── Preview Panel ── -->
+  <div class="preview-panel">
+    <div class="preview-toolbar">
+      <div class="preview-toolbar-title">
+        <span data-i18n="livePreview">Canlı Önizleme</span>
+      </div>
+      <!-- Template Switcher -->
+      <div class="template-switcher">
+        <button class="tpl-switch-btn active" data-tpl="classic" data-i18n="templateClassic">Klasik</button>
+        <button class="tpl-switch-btn" data-tpl="modern" data-i18n="templateModern">Modern</button>
+        <button class="tpl-switch-btn" data-tpl="minimal" data-i18n="templateMinimal">Minimal</button>
+        <button class="tpl-switch-btn" data-tpl="bold" data-i18n="templateBold">Cesur</button>
+        <button class="tpl-switch-btn" data-tpl="timeline" data-i18n="templateTimeline">Akış</button>
+      </div>
+      <button class="shuffle-btn" id="shuffle-btn" title="Rastgele Şablon">&#127922; Değiştir</button>
+      <button class="download-btn" id="download-btn">⬇ <span data-i18n="downloadPDF">PDF İndir</span></button>
+    </div>
+
+    <!-- Click-to-edit hint -->
+    <div style="text-align:center; padding: 0.5rem 1.5rem 0; font-size: 0.75rem; color: var(--text-dim); flex-shrink:0;">
+      ✏️ CV üzerine tıklayarak doğrudan düzenleyebilirsiniz
+    </div>
+
+    <div class="preview-area">
+      <div class="cv-document classic" id="cv-document">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </div><!-- /preview-panel -->
+
+</div><!-- /app -->
+
+<!-- Toast Container -->
+<div class="toast-container" id="toast-container"></div>
+
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+
+<script>
+  // Wire up the form footer download button
+  document.getElementById('download-btn-form')?.addEventListener('click', downloadPDF);
+</script>
+
+</body>
+</html>
